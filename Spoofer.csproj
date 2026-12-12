@@ -1,0 +1,57 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <RootNamespace>SteamCleaner</RootNamespace>
+    <AssemblyName>StarsSpoofer</AssemblyName>
+    <Product>Stars Spoofer</Product>
+    <Version>2.0.0</Version>
+    <Description>A comprehensive tool to clean Steam cache and anticheat traces</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hardcodet.NotifyIcon.Wpf" Version="1.1.0" />
+    <PackageReference Include="System.Management" Version="8.0.0" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Update="BackupManagerWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Compile Update="BackupManagerWindow.xaml.cs">
+      <DependentUpon>BackupManagerWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Update="ExclusionManagerWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Compile Update="ExclusionManagerWindow.xaml.cs">
+      <DependentUpon>ExclusionManagerWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Update="StatisticsWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Compile Update="StatisticsWindow.xaml.cs">
+      <DependentUpon>StatisticsWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Update="ProcessManagerWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Compile Update="ProcessManagerWindow.xaml.cs">
+      <DependentUpon>ProcessManagerWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Update="CreditsWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Compile Update="CreditsWindow.xaml.cs">
+      <DependentUpon>CreditsWindow.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+</Project>

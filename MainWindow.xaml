@@ -1,0 +1,187 @@
+﻿<Window x:Class="SteamCleaner.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Stars Spoofer v2.0" 
+        Height="700" Width="1000"
+        MinHeight="600" MinWidth="800"
+        Background="#0d1117">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="BgPrimary" Color="#0d1117"/>
+        <SolidColorBrush x:Key="BgSecondary" Color="#161b22"/>
+        <SolidColorBrush x:Key="BgTertiary" Color="#21262d"/>
+        <SolidColorBrush x:Key="AccentBlue" Color="#58a6ff"/>
+        <SolidColorBrush x:Key="AccentGreen" Color="#238636"/>
+        <SolidColorBrush x:Key="AccentRed" Color="#da3633"/>
+        <SolidColorBrush x:Key="AccentOrange" Color="#d29922"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#f0f6fc"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#8b949e"/>
+        <SolidColorBrush x:Key="BorderColor" Color="#30363d"/>
+
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#21262d"/>
+            <Setter Property="Foreground" Value="#f0f6fc"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#30363d"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#30363d"/>
+                    <Setter Property="BorderBrush" Value="#58a6ff"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#f0f6fc"/>
+            <Setter Property="Margin" Value="6,4"/>
+        </Style>
+
+        <Style TargetType="GroupBox">
+            <Setter Property="Foreground" Value="#f0f6fc"/>
+            <Setter Property="BorderBrush" Value="#30363d"/>
+            <Setter Property="Background" Value="#161b22"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#161b22" BorderBrush="#30363d" BorderThickness="0,0,0,1" Padding="16,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <TextBlock Text="Stars Spoofer" FontSize="20" FontWeight="SemiBold" Foreground="#f0f6fc"/>
+                    <Border Background="#238636" CornerRadius="4" Padding="6,2" Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="AdminStatusText" Text="ADMIN" FontSize="10" FontWeight="Bold" Foreground="White"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="#0d1117" Padding="16,8">
+            <WrapPanel HorizontalAlignment="Center">
+                <CheckBox x:Name="DryRunCheckBox" Content="Dry Run" Foreground="#8b949e" Margin="8,4"/>
+                <CheckBox x:Name="CreateRestorePointCheckBox" Content="Create Restore Point" Foreground="#58a6ff" Margin="8,4"/>
+                <CheckBox x:Name="KillProcessesCheckBox" Content="Kill Conflicting Processes" Foreground="#da3633" Margin="8,4"/>
+                <CheckBox x:Name="ShredFilesCheckBox" Content="Secure Shred (3-pass)" Foreground="#d29922" Margin="8,4"/>
+                <CheckBox x:Name="ChangeMachineGuidCheckBox" Content="Change MachineGuid" Foreground="#d29922" Margin="8,4"/>
+            </WrapPanel>
+        </Border>
+
+        <Grid Grid.Row="2" Margin="16,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#161b22" BorderBrush="#30363d" BorderThickness="1" CornerRadius="8" Margin="0,0,12,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="12">
+                    <StackPanel>
+                        <CheckBox x:Name="SelectAllCheckBox" Content="Select All Categories" FontWeight="SemiBold" Checked="SelectAllCheckBox_Checked" Unchecked="SelectAllCheckBox_Unchecked"/>
+                        <Separator Margin="0,8" Background="#30363d"/>
+
+                        <TextBlock Text="Anticheat Cleaners" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold" Margin="6,4"/>
+                        <CheckBox x:Name="SteamCheckBox" Content="Steam Traces"/>
+                        <CheckBox x:Name="FaceitCheckBox" Content="Faceit AC"/>
+                        <CheckBox x:Name="VanguardCheckBox" Content="Riot Vanguard"/>
+                        <CheckBox x:Name="EACCheckBox" Content="Easy Anti-Cheat"/>
+                        <CheckBox x:Name="BattlEyeCheckBox" Content="BattlEye"/>
+                        <CheckBox x:Name="GenericCheckBox" Content="Windows Traces"/>
+
+                        <Separator Margin="0,8" Background="#30363d"/>
+                        <TextBlock Text="Advanced Cleaners" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold" Margin="6,4"/>
+                        <CheckBox x:Name="EventLogsCheckBox" Content="Event Logs"/>
+                        <CheckBox x:Name="NetworkTracesCheckBox" Content="Network Traces"/>
+                        <CheckBox x:Name="RecentFilesCheckBox" Content="Recent Files"/>
+                        <CheckBox x:Name="PrefetchCheckBox" Content="Prefetch Analysis"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <Border Grid.Column="1" Background="#161b22" BorderBrush="#30363d" BorderThickness="1" CornerRadius="8">
+                <Grid>
+                    <Border Background="#0d1117" CornerRadius="6" Margin="8">
+                        <RichTextBox x:Name="LogRichTextBox" 
+                                     Background="#0d1117"
+                                     Foreground="#f0f6fc"
+                                     FontFamily="Cascadia Mono, Consolas"
+                                     FontSize="12"
+                                     IsReadOnly="True"
+                                     BorderThickness="0"
+                                     VerticalScrollBarVisibility="Auto">
+                            <RichTextBox.Resources>
+                                <Style TargetType="Paragraph">
+                                    <Setter Property="Margin" Value="0,1"/>
+                                </Style>
+                            </RichTextBox.Resources>
+                            <RichTextBox.ContextMenu>
+                                <ContextMenu Background="#161b22" BorderBrush="#30363d">
+                                    <MenuItem Header="Copy" Click="CopyMenuItem_Click" Foreground="#f0f6fc"/>
+                                    <MenuItem Header="Clear" Click="ClearLogMenuItem_Click" Foreground="#f0f6fc"/>
+                                    <Separator/>
+                                    <MenuItem Header="Save Log" Click="SaveLogMenuItem_Click" Foreground="#f0f6fc"/>
+                                </ContextMenu>
+                            </RichTextBox.ContextMenu>
+                        </RichTextBox>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="3" Margin="16,0">
+            <ProgressBar x:Name="MainProgressBar" Height="4" Background="#21262d" Foreground="#58a6ff" BorderThickness="0"/>
+        </Grid>
+
+        <Border Grid.Row="4" Background="#161b22" BorderBrush="#30363d" BorderThickness="0,1,0,0" Padding="12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock x:Name="StatusText" Grid.Column="0" Text="Ready" Foreground="#8b949e" VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="ScanButton" Content="Scan" Click="ScanButton_Click" Background="#21262d"/>
+                    <Button x:Name="CleanButton" Content="Clean" Click="CleanButton_Click" Background="#238636" BorderBrush="#238636"/>
+                    <Button x:Name="FullCleanButton" Content="Full Clean" Click="FullCleanButton_Click" Background="#da3633" BorderBrush="#da3633"/>
+                    <Rectangle Width="1" Fill="#30363d" Margin="8,4"/>
+                    <Button x:Name="ProcessManagerButton" Content="Processes" Click="ProcessManagerButton_Click"/>
+                    <Button x:Name="ExclusionsButton" Content="Exclusions" Click="ExclusionsButton_Click"/>
+                    <Button x:Name="StatisticsButton" Content="Stats" Click="StatisticsButton_Click"/>
+                    <Button x:Name="BackupManagerButton" Content="Backups" Click="BackupManagerButton_Click"/>
+                    <Button x:Name="CreditsButton" Content="Credits" Click="CreditsButton_Click" Background="#1f6feb" BorderBrush="#1f6feb"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

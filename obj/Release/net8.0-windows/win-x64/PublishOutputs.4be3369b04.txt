@@ -1,0 +1,2 @@
+d:\vspreojects\Spoofer\publish\StarsSpoofer.pdb
+d:\vspreojects\Spoofer\publish\StarsSpoofer.exe
